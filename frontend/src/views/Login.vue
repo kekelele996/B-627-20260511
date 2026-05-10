@@ -103,6 +103,7 @@ const handleLogin = async () => {
       
       userStore.setToken(res.data.token)
       userStore.setUserInfo(res.data.userInfo)
+      userStore.setRoles(res.data.roles || [])
       
       ElMessage.success('登录成功')
       router.push('/')

@@ -26,13 +26,13 @@ const router = createRouter({
                     path: 'users',
                     name: 'Users',
                     component: () => import('@/views/Users.vue'),
-                    meta: { title: '用户管理', icon: 'User' }
+                    meta: { title: '用户管理', icon: 'User', requiresAdmin: true }
                 },
                 {
                     path: 'menus',
                     name: 'Menus',
                     component: () => import('@/views/Menus.vue'),
-                    meta: { title: '菜单管理', icon: 'Menu' }
+                    meta: { title: '菜单管理', icon: 'Menu', requiresAdmin: true }
                 }
             ]
         }
@@ -47,6 +47,8 @@ router.beforeEach((to, from, next) => {
         next('/login')
     } else if (to.path === '/login' && userStore.token) {
         next('/')
+    } else if (to.meta.requiresAdmin && !userStore.isAdmin) {
+        next('/dashboard')
     } else {
         next()
     }
