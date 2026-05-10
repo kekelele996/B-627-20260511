@@ -2,6 +2,7 @@ package com.usermanagement.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.usermanagement.annotation.RequireAdmin;
 import com.usermanagement.common.Result;
 import com.usermanagement.entity.User;
 import com.usermanagement.service.UserService;
@@ -27,6 +28,7 @@ public class UserController {
      * 分页查询用户列表
      */
     @GetMapping
+    @RequireAdmin
     public Result<Page<User>> list(
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
@@ -60,6 +62,7 @@ public class UserController {
      * 根据ID查询用户
      */
     @GetMapping("/{id}")
+    @RequireAdmin
     public Result<User> getById(@PathVariable Long id) {
         try {
             User user = userService.getById(id);
@@ -77,6 +80,7 @@ public class UserController {
      * 创建用户
      */
     @PostMapping
+    @RequireAdmin
     public Result<Void> create(@RequestBody User user) {
         try {
             userService.createUser(user);
@@ -91,6 +95,7 @@ public class UserController {
      * 更新用户
      */
     @PutMapping("/{id}")
+    @RequireAdmin
     public Result<Void> update(@PathVariable Long id, @RequestBody User user) {
         try {
             user.setId(id);
@@ -106,6 +111,7 @@ public class UserController {
      * 删除用户
      */
     @DeleteMapping("/{id}")
+    @RequireAdmin
     public Result<Void> delete(@PathVariable Long id) {
         try {
             userService.removeById(id);

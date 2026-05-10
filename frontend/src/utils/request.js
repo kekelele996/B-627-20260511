@@ -43,6 +43,8 @@ request.interceptors.response.use(
             const userStore = useUserStore()
             userStore.logout()
             router.push('/login')
+        } else if (error.response?.status === 403) {
+            ElMessage.error(error.response?.data?.message || '无权访问该资源')
         } else {
             ElMessage.error(error.response?.data?.message || '网络错误，请稍后重试')
         }

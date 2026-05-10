@@ -2,6 +2,7 @@ package com.usermanagement.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.usermanagement.annotation.RequireAdmin;
 import com.usermanagement.common.Result;
 import com.usermanagement.entity.Menu;
 import com.usermanagement.service.MenuService;
@@ -29,6 +30,7 @@ public class MenuController {
      * 获取所有菜单（树形结构）
      */
     @GetMapping("/tree")
+    @RequireAdmin
     public Result<List<Menu>> getMenuTree() {
         try {
             List<Menu> menus = menuService.list();
@@ -43,6 +45,7 @@ public class MenuController {
      * 分页查询菜单列表
      */
     @GetMapping
+    @RequireAdmin
     public Result<Page<Menu>> list(
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
@@ -69,6 +72,7 @@ public class MenuController {
      * 根据ID查询菜单
      */
     @GetMapping("/{id}")
+    @RequireAdmin
     public Result<Menu> getById(@PathVariable Long id) {
         try {
             Menu menu = menuService.getById(id);
@@ -83,6 +87,7 @@ public class MenuController {
      * 创建菜单
      */
     @PostMapping
+    @RequireAdmin
     public Result<Void> create(@RequestBody Menu menu) {
         try {
             menuService.save(menu);
@@ -97,6 +102,7 @@ public class MenuController {
      * 更新菜单
      */
     @PutMapping("/{id}")
+    @RequireAdmin
     public Result<Void> update(@PathVariable Long id, @RequestBody Menu menu) {
         try {
             menu.setId(id);
@@ -112,6 +118,7 @@ public class MenuController {
      * 删除菜单
      */
     @DeleteMapping("/{id}")
+    @RequireAdmin
     public Result<Void> delete(@PathVariable Long id) {
         try {
             menuService.removeById(id);

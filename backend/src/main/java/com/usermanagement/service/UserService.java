@@ -4,14 +4,18 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.usermanagement.dto.LoginRequest;
 import com.usermanagement.dto.LoginResponse;
+import com.usermanagement.entity.Role;
 import com.usermanagement.entity.User;
 import com.usermanagement.mapper.UserMapper;
+import com.usermanagement.mapper.UserRoleMapper;
 import com.usermanagement.util.JwtUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * 用户服务实现类
@@ -23,6 +27,9 @@ public class UserService extends ServiceImpl<UserMapper, User> {
 
     @Autowired
     private JwtUtil jwtUtil;
+
+    @Autowired
+    private UserRoleMapper userRoleMapper;
 
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -54,6 +61,9 @@ public class UserService extends ServiceImpl<UserMapper, User> {
             throw new RuntimeException("用户已被禁用");
         }
 
+        // 查询用户角色
+        List<Role> roles = userRoleMapper.selectRolesByUserId(user.getId());
+
         // 生成Token
         String token = jwtUtil.generateToken(user.getUsername());
 
@@ -67,7 +77,7 @@ public class UserService extends ServiceImpl<UserMapper, User> {
                 user.getAvatar());
 
         logger.info("用户登录成功: {}", request.getUsername());
-        return new LoginResponse(token, userInfo);
+        return new LoginResponse(token, userInfo, roles);
     }
 
     /**

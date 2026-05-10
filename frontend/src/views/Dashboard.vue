@@ -93,10 +93,10 @@
             </div>
           </template>
           <div class="quick-actions">
-            <el-button type="primary" :icon="Plus" @click="$router.push('/users')">
+            <el-button v-if="userStore.isAdmin" type="primary" :icon="Plus" @click="$router.push('/users')">
               新增用户
             </el-button>
-            <el-button type="success" :icon="Menu" @click="$router.push('/menus')">
+            <el-button v-if="userStore.isAdmin" type="success" :icon="Menu" @click="$router.push('/menus')">
               菜单管理
             </el-button>
             <el-button type="warning" :icon="Setting">
@@ -116,6 +116,9 @@
 import { ref, onMounted } from 'vue'
 import { Plus, Setting, Document } from '@element-plus/icons-vue'
 import { userApi, menuApi } from '@/api'
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
 
 const stats = ref({
   totalUsers: 0,
@@ -126,14 +129,17 @@ const stats = ref({
 
 const loadStats = async () => {
   try {
-    // 获取用户总数
-    const userRes = await userApi.getList({ page: 1, size: 1 })
-    stats.value.totalUsers = userRes.data.total || 0
-    stats.value.activeUsers = userRes.data.total || 0
-    
-    // 获取菜单总数
-    const menuRes = await menuApi.getTree()
-    stats.value.totalMenus = menuRes.data?.length || 0
+    // 仅管理员调用管理接口
+    if (userStore.isAdmin) {
+      // 获取用户总数
+      const userRes = await userApi.getList({ page: 1, size: 1 })
+      stats.value.totalUsers = userRes.data.total || 0
+      stats.value.activeUsers = userRes.data.total || 0
+      
+      // 获取菜单总数
+      const menuRes = await menuApi.getTree()
+      stats.value.totalMenus = menuRes.data?.length || 0
+    }
     
     // 模拟今日访问量
     stats.value.todayVisits = Math.floor(Math.random() * 1000) + 100

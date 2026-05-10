@@ -1,7 +1,10 @@
 package com.usermanagement.dto;
 
+import com.usermanagement.entity.Role;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * 登录响应DTO
@@ -12,6 +15,7 @@ public class LoginResponse {
 
     private String token;
     private UserInfo userInfo;
+    private List<Role> roles;
 
     @Data
     @AllArgsConstructor
