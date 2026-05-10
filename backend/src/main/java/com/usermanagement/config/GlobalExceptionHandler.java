@@ -3,6 +3,7 @@ package com.usermanagement.config;
 import com.usermanagement.common.Result;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BindException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +24,12 @@ public class GlobalExceptionHandler {
     public Result<Void> handleRuntimeException(RuntimeException e) {
         logger.error("业务异常: {}", e.getMessage(), e);
         return Result.error(e.getMessage());
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public Result<Void> handleAccessDeniedException(AccessDeniedException e) {
+        logger.warn("权限不足: {}", e.getMessage());
+        return Result.error(403, "权限不足，需要管理员权限");
     }
 
     /**
