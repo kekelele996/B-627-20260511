@@ -8,6 +8,7 @@ import com.usermanagement.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -27,6 +28,7 @@ public class UserController {
      * 分页查询用户列表
      */
     @GetMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public Result<Page<User>> list(
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
@@ -60,6 +62,7 @@ public class UserController {
      * 根据ID查询用户
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public Result<User> getById(@PathVariable Long id) {
         try {
             User user = userService.getById(id);
@@ -77,6 +80,7 @@ public class UserController {
      * 创建用户
      */
     @PostMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public Result<Void> create(@RequestBody User user) {
         try {
             userService.createUser(user);
@@ -91,6 +95,7 @@ public class UserController {
      * 更新用户
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public Result<Void> update(@PathVariable Long id, @RequestBody User user) {
         try {
             user.setId(id);
@@ -106,6 +111,7 @@ public class UserController {
      * 删除用户
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public Result<Void> delete(@PathVariable Long id) {
         try {
             userService.removeById(id);

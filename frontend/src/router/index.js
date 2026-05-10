@@ -20,26 +20,25 @@ const router = createRouter({
                     path: 'dashboard',
                     name: 'Dashboard',
                     component: () => import('@/views/Dashboard.vue'),
-                    meta: { title: '仪表盘', icon: 'DataAnalysis' }
+                    meta: { title: '仪表盘', icon: 'DataAnalysis', roles: ['ROLE_ADMIN', 'ROLE_USER'] }
                 },
                 {
                     path: 'users',
                     name: 'Users',
                     component: () => import('@/views/Users.vue'),
-                    meta: { title: '用户管理', icon: 'User' }
+                    meta: { title: '用户管理', icon: 'User', roles: ['ROLE_ADMIN'] }
                 },
                 {
                     path: 'menus',
                     name: 'Menus',
                     component: () => import('@/views/Menus.vue'),
-                    meta: { title: '菜单管理', icon: 'Menu' }
+                    meta: { title: '菜单管理', icon: 'Menu', roles: ['ROLE_ADMIN'] }
                 }
             ]
         }
     ]
 })
 
-// 路由守卫
 router.beforeEach((to, from, next) => {
     const userStore = useUserStore()
 
@@ -47,6 +46,13 @@ router.beforeEach((to, from, next) => {
         next('/login')
     } else if (to.path === '/login' && userStore.token) {
         next('/')
+    } else if (to.meta.roles && to.meta.roles.length > 0) {
+        const hasRole = to.meta.roles.some(role => userStore.roles.includes(role))
+        if (!hasRole) {
+            next('/dashboard')
+        } else {
+            next()
+        }
     } else {
         next()
     }

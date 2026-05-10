@@ -2,12 +2,13 @@ package com.usermanagement.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-/**
- * 登录响应DTO
- */
+import java.util.List;
+
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class LoginResponse {
 
     private String token;
@@ -15,6 +16,7 @@ public class LoginResponse {
 
     @Data
     @AllArgsConstructor
+    @NoArgsConstructor
     public static class UserInfo {
         private Long id;
         private String username;
@@ -22,5 +24,6 @@ public class LoginResponse {
         private String email;
         private String phone;
         private String avatar;
+        private List<String> roles;
     }
 }
