@@ -1,9 +1,16 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 export const useUserStore = defineStore('user', () => {
     const token = ref(localStorage.getItem('token') || '')
     const userInfo = ref(JSON.parse(localStorage.getItem('userInfo') || 'null'))
+
+    const isAdmin = computed(() => {
+        if (!userInfo.value || !userInfo.value.roles) {
+            return false
+        }
+        return userInfo.value.roles.includes('ROLE_ADMIN')
+    })
 
     function setToken(newToken) {
         token.value = newToken
@@ -22,11 +29,20 @@ export const useUserStore = defineStore('user', () => {
         localStorage.removeItem('userInfo')
     }
 
+    function hasRole(role) {
+        if (!userInfo.value || !userInfo.value.roles) {
+            return false
+        }
+        return userInfo.value.roles.includes(role)
+    }
+
     return {
         token,
         userInfo,
+        isAdmin,
         setToken,
         setUserInfo,
-        logout
+        logout,
+        hasRole
     }
 })

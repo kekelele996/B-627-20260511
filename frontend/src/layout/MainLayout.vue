@@ -16,7 +16,7 @@
           <span>仪表盘</span>
         </el-menu-item>
         
-        <el-sub-menu index="system">
+        <el-sub-menu v-if="userStore.isAdmin" index="system">
           <template #title>
             <el-icon><Setting /></el-icon>
             <span>系统管理</span>
